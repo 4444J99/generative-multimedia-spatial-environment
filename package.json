@@ -17,8 +17,8 @@
   },
   "main": "index.html",
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@commitlint/cli": "^21.2.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
@@ -28,17 +28,17 @@
     "@types/p5": "^1.7.7",
     "@types/video.js": "^7.3.58",
     "browser-sync": "^3.0.3",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "hls.js": "^1.7.4",
-    "html-validate": "^11.21.1",
+    "html-validate": "^11.24.0",
     "husky": "^9.0.0",
     "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "semver": "^7.8.6",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "scripts": {
     "dev": "browser-sync start --server --files '*.html, css/*.css, js/*.js' --port 3000",
