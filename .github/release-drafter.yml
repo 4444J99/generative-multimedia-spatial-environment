@@ -2,20 +2,43 @@ name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 categories:
   - title: 'Features'
-    labels: ['feat', 'enhancement']
+    when:
+      labels:
+        - 'feat'
+        - 'enhancement'
   - title: 'Bug Fixes'
-    labels: ['fix', 'bug']
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
   - title: 'Maintenance'
-    labels: ['chore', 'refactor', 'docs', 'test']
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
-version-resolver:
-  major:
-    labels: ['major']
-  minor:
-    labels: ['minor', 'feat']
-  patch:
-    labels: ['patch', 'fix', 'chore']
-  default: patch
+    when:
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'docs'
+        - 'test'
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'major'
+  - type: 'version-resolver'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - 'minor'
+        - 'feat'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'patch'
+        - 'fix'
+        - 'chore'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
 template: |
   ## Changes
   $CHANGES
